@@ -46,7 +46,7 @@ whether a gap is on purpose.
 ## The eleven faults to look for
 
 1. Knowledge Base articles that sit at `draft`. Only `published` reaches the AI.
-2. A specialist that must follow policy with `handbookEnabled` false. The default is false on purpose: judge it against the specialist's job, never report the default itself as a fault. On text, this switch and `kbEnabled` gate retrieval; the stack's `knowledgeBaseEnabled` is a voice switch and gates nothing on text.
+2. A specialist that must follow policy with `handbookEnabled` false. The default is false on purpose: judge it against the specialist's job, never report the default itself as a fault. On text, this switch and `kbEnabled` gate retrieval; the stack's `knowledgeBaseEnabled` is a switch for calls and gates nothing on text.
 3. An Agent Stack that is `enabled` with no enabled member. It answers nothing. The API now refuses this state on a write, so it is an older stack.
 4. A text stack with `handoverMode: "explicit_team"` and no `handoverTeamId`. The API now refuses this on a write, so it is an older stack. The handover then fails at run time; the error is logged and visible in the message debug panel in the app, so say where to look rather than that nobody sees an error.
 5. An email channel or custom channel with no `mainAgentId`, or a widget with neither `aliMainAgentId` nor `afterHoursMainAgentId`. It gets no AI answer, and nothing says so.

@@ -62,7 +62,7 @@ caller hears today.
 
 - `get_ivr_flows`: the node and edge counts match what you sent, and `publishedRevision` is set.
 - `list_voice_phone_numbers`: `ivrFlowId`, `configured` true, a recent `syncedAt`, `provisioningError` null.
-- `list_voice_call_queues`: every queue that the flow or the voice stack routes to has a `description`.
+- `list_voice_call_queues`: every queue that the flow or the stack routes a call to has a `description`.
 - One call per branch, from the test script in `references/flow-graph.md`.
 
 ## What must be done in the app

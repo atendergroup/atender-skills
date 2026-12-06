@@ -11,7 +11,7 @@ setup guide at https://www.atender.com/docs/mcp-setup (evidence date
 | --- | --- |
 | `atender-workspace` | The ground the workspace stands on: the company profile the other skills reuse, the brand on every surface, teams, tags, opening hours, the satisfaction survey, the SMS sender name and the signature |
 | `atender-agent-stack-text` | The Agent Stack for email, chat, SMS, WhatsApp, Messenger and custom channels: the stack and its members, specialists, personality, handover to people, customer verification, test conversations |
-| `atender-agent-stack-voice` | The voice Agent Stack: stack type, a voice per language, greeting, pace, transfer queues, fallback, and what handover and verification do differently on a call |
+| `atender-agent-stack-voice` | How an Agent Stack answers calls: the call settings of a stack, a voice per language, greeting, pace, transfer queues, fallback, and what handover and verification do differently on a call |
 | `atender-capabilities` | Connecting the customer's own API: parse, endpoints, identity, tiers, redaction, create, publish, assign |
 | `atender-web-chat` | The chat widget, custom channels, install snippet, test page, after-hours, branding |
 | `atender-email` | Sending domains, DNS, the MX warning, inboxes, deliverability, SMS sender name, signatures |
@@ -45,7 +45,7 @@ or with a workspace API key that starts with `sa_live_`, sent as an
 ## What the skills agree on
 
 - **Precedence.** The live tool input schemas win for field names and shapes. These skills win over `describe_configuration_model` for the order of areas and for how to test. Call `describe_configuration_model` first anyway, and report where it disagrees.
-- **Order.** Teams, tags, Knowledge Base and Handbook, specialists, Agent Stack and members, personality, Capabilities, verification settings, opening hours, handover, channels, the voice Agent Stack, call queues and IVR flow and phone number, test conversations.
+- **Order.** Teams, tags, Knowledge Base and Handbook, specialists, Agent Stack and members, personality, Capabilities, verification settings, opening hours, handover, channels, the call settings of the Agent Stack, call queues and IVR flow and phone number, test conversations.
 - **Preflight.** List what exists in every area before writing anything: teams, tags, Knowledge Base, Handbook, stacks, specialists, channels, numbers, queues.
 - **The loop.** Inspect, ask, plan, wait for approval, apply, verify. Never delete or overwrite an existing object unless the user says yes to that object by name.
 - **Pacing.** One call every 2 seconds. A test call is a real call that costs money.

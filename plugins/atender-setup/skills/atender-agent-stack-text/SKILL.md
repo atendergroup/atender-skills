@@ -38,11 +38,11 @@ asked for in their own sections.
 
 ## Checklist: the stack
 
-- **AS-01** Inventory. Per stack: `name`, `type`, `enabled`, `catchAllSpecialistId`, members and whether each is enabled, `kbPartitionId`, `handbookPartitionId`, `knowledgeBaseEnabled` (voice only, AS-05), orchestrator `resolvedSource`. Name the channels, email channels, phone numbers and SMS numbers that carry it in `mainAgentId`. Report a stack nothing points at.
-- **AS-02** Stack count = one per job, not one per channel. Voice gets its own stack.
+- **AS-01** Inventory. Per stack: `name`, `type`, `enabled`, `catchAllSpecialistId`, members and whether each is enabled, `kbPartitionId`, `handbookPartitionId`, `knowledgeBaseEnabled` (calls only, AS-05), orchestrator `resolvedSource`. Name the channels, email channels, phone numbers and SMS numbers that carry it in `mainAgentId`. Report a stack nothing points at.
+- **AS-02** Stack count = one per job, not one per channel. The same stack answers calls: turn calls on in it with `atender-agent-stack-voice`, not in a second stack.
 - **AS-03** `create_agent_stacks`: `name` (unique, the natural key), `type`. A new stack is always created disabled: leave `enabled` out, because `enabled: true` on the create is refused with 409. Order: **create, add specialists and members, bind the channel, test, then `enable_agent_stacks`.** An enable, or `enabled: true` on `update_agent_stacks`, on a stack with no enabled specialist is refused with 409 `STACK_HAS_NO_ENABLED_SPECIALIST`.
 - **AS-04** Bind partitions: `kbPartitionId` and `handbookPartitionId` from `list_kb_partitions` / `list_handbook_partitions`, even with one of each. A later `kbPartitionId` change drops the members' category limits.
-- **AS-05** `knowledgeBaseEnabled` is a **voice** switch and gates nothing on text. Text retrieval is per specialist: `kbEnabled` and `handbookEnabled` (SP-04). Do not set it on a text stack, and do not report it as a fault there.
+- **AS-05** `knowledgeBaseEnabled` is a switch for **calls** and gates nothing on text. Text retrieval is per specialist: `kbEnabled` and `handbookEnabled` (SP-04). Set it only for calls, and do not report it as a fault on text.
 - **AS-06** Before any member is added: each specialist exists, is enabled, and has its final description (SP-03).
 - **AS-07** `create_agent_stacks_members` {`agentId`, `role: "agent"`}, one call each, the intended catch-all first. The first enabled specialist added becomes the catch-all.
 - **AS-08** The orchestrator routes on each member's description. It must be final before the add.

@@ -1,4 +1,4 @@
-# Voice stack fields
+# Call fields of a stack
 
 ## Language codes, per field
 
@@ -20,7 +20,7 @@ result back with `get_agent_stacks`, tell the customer which voice each language
 got, and change an entry only if they want a different one.
 
 To change a voice, take the id from `list_agent_stack_voices`, which lists the
-voices a voice stack can speak with. Do not ask the customer for ids, do not copy
+voices a stack can speak with on a call. Do not ask the customer for ids, do not copy
 them from a docs page, and never guess one — a wrong id makes every call in that
 language fail.
 
@@ -53,9 +53,10 @@ offered a call back rather than a wait; and put an `is-open` node before every
 send-to-queue in the flow, so a closed team is never handed a call at all.
 
 <!-- site:skip -->
-## The business rules block (VO-08)
+## The call instructions block (VO-08)
 
-Write these into the voice stack's business rules, and nowhere else:
+Write these into the stack's call instructions
+(`personality.channelPreferences.voice.instructions`), and nowhere else:
 
 - Say one thing at a time, at most two short sentences.
 - Answer a question that comes with a yes.

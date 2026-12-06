@@ -56,7 +56,7 @@ and read the 403 text. Do not say a scope is missing until a call returns 403.
 
 Teams, then tags, then Knowledge Base and Handbook, then specialists, Agent Stack
 and members, then personality, then Capabilities, then verification settings,
-then opening hours, then handover, then channels, then the voice Agent Stack,
+then opening hours, then handover, then channels, then the call settings of the Agent Stack,
 then call queues, IVR flow and phone number, then test conversations.
 
 This order wins over any other order you read. Why each step is where it is:
@@ -190,7 +190,7 @@ said instead; the order of work for the situations they handle most.
 Rules:
 
 - `visibility: false` hides an entry from the AI and is the only gate the AI reads. Never set it false to make an entry internal: every entry is internal.
-- Text retrieval is gated per specialist: `kbEnabled` for the Knowledge Base, `handbookEnabled` for the Handbook. `knowledgeBaseEnabled` on the Agent Stack is a **voice** switch and gates nothing on text.
+- Text retrieval is gated per specialist: `kbEnabled` for the Knowledge Base, `handbookEnabled` for the Handbook. `knowledgeBaseEnabled` on the Agent Stack is a switch for **calls** and gates nothing on text.
 - Access rules (confidential, scope to a stack) do not change what the AI reads today. Do not use them to restrict the AI.
 - A rule in the Handbook and in specialist instructions is two sources. Report it and ask which one stays.
 

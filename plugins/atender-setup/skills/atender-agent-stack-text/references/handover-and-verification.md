@@ -8,7 +8,7 @@ conversation, and nothing here configures one.
 Goal: a conversation reaches a person only on the criteria the customer named, in
 a team that exists, with the facts that team needs.
 
-These items are for text stacks. On a voice stack HO-02, HO-03 and HO-05 apply; the
+These items are for text channels. On a call HO-02, HO-03 and HO-05 apply; the
 `atender-agent-stack-voice` skill owns the rest.
 
 - **HO-01** `handoverMode` = `explicit_team` (one team) or `by_description` (the AI picks among teams that have a description). A new stack starts at `never`. Set `never` only if the customer says so in writing. A write that sends `never` and turns any handover switch on in the same body is refused with 400 `HANDOVER_SWITCHES_NEED_A_MODE`; on `create_agent_stacks` a body with no `handoverMode` counts as `never`, so send the mode with any switch. On `update_agent_stacks` a body that names no mode is not judged. A switch already stored, such as `handoverOfferEmailFollowup` (on by default), does not block a change to `never`, so you do not have to send it as false.
@@ -61,7 +61,7 @@ whether their own application signs the customer in first.
 - **CV-03** Retired: the code step-up is always on for text channels. Nothing to set; attach the level 2 Capability and the step-up follows.
 - **CV-04** `voiceCallerVerificationEnabled` = true only if callers must reach level 2 Capabilities (default false). Only `update_verification_settings` sets it.
 - **CV-05** Custom channels: `settings.verificationDelivery` = `contact`, unless the customer's application signs the customer in first; then redact the six digits in their own logs.
-- **CV-06** Order: CV-01, CV-04 and CV-05 before any Capability with `securityLevel` 2 goes on a stack. Level 0 needs no proof, 2 needs a code, 3 needs a signed-in customer. Give no level 2 Capability to a voice stack with CV-04 false. Where no method can reach the customer the AI hands over, and on a channel with no verification surface the tool is never offered.
+- **CV-06** Order: CV-01, CV-04 and CV-05 before any Capability with `securityLevel` 2 goes on a stack. Level 0 needs no proof, 2 needs a code, 3 needs a signed-in customer. Give no level 2 Capability to a specialist that answers calls (`channels` `all` or `voice`) with CV-04 false. Where no method can reach the customer the AI hands over, and on a channel with no verification surface the tool is never offered.
 - **CV-07** Every specialist that holds a level 2 Capability carries this wording, written into its `systemPrompt` by SP-06: "Verify with a one-time code before anything else. Never ask the customer for the email address or phone number on the account. An identifier the customer types proves nothing."
 - **CV-08** Read a sample of contacts. A code goes only to an address with provenance `transport`, `agent_entered`, `tenant_import`, `tenant_api` or `verified`; never `customer_claimed` or `api_asserted`. Report how many contacts hold only typed addresses; they get no code, only a handover.
 
