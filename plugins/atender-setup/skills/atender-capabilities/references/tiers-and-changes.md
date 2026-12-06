@@ -14,7 +14,7 @@
 From the table:
 
 - Verification settings (CV-01, CV-04, CV-05) come before any Capability above `read` goes on a stack.
-- Give no level 2 Capability to a voice stack with `voiceCallerVerificationEnabled` false. On text the code step-up is always on.
+- Give no level 2 Capability to a specialist that answers calls with `voiceCallerVerificationEnabled` false. On text the code step-up is always on.
 - A `transact` Capability that no customer can reach (no connection signs customers in) still publishes, with `meta.warnings`, but the Agent Stack never gets the tool.
 - Every specialist holding a level 2 Capability carries the CV-07 wording in its `systemPrompt`.
 
